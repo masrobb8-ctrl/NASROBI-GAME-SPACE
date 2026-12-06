@@ -1,0 +1,73 @@
+class AimbotAutoHeadshot {
+  constructor(x, y, screenWidth, screenHeight) {
+    this.x = x;
+    this.y = y;
+    this.screenWidth = screenWidth;
+    this.screenHeight = screenHeight;
+    this.enemies = [];
+    this.sensitivity = 1.0;
+    this.firingSpeed = 10;
+  }
+
+  // Enemy detection function
+  detectEnemies(enemies) {
+    for (const target of enemies) {
+      if (target.x > 0 && target.x < this.screenWidth && target.y > 0 && target.y < this.screenHeight) {
+        this.enemies.push(target);
+      }
+    }
+  }
+
+  // Distance calculation function
+  calculateDistance(x1, y1, x2, y2) {
+    return Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+  }
+
+  // Automatic aiming function
+  aimAtEnemy() {
+    const closestEnemy = this.enemies.reduce((closest, enemy) => {
+      const distance = this.calculateDistance(this.x, this.y, enemy.x, enemy.y);
+      if (distance < closest.distance) {
+        return { enemy, distance };
+      }
+      return closest;
+    }, { enemy: null, distance: Infinity });
+
+    if (closestEnemy.enemy) {
+      console.log(`Aiming at (${closestEnemy.enemy.x}, ${closestEnemy.enemy.y})`);
+      // Auto-aiming code
+      this.x = closestEnemy.enemy.x;
+      this.y = closestEnemy.enemy.y + 50; // Adjusting head position
+    }
+  }
+
+  // Head detection function
+  detectHead(enemy) {
+    // Head detection code using algorithms like Haar Cascade or Deep Learning
+  }
+
+  // Speed adjustment function
+  adjustSpeed() {
+    this.firingSpeed = this.enemies[0].speed * this.sensitivity;
+  }
+
+  // Bullet dodge function
+  dodgeBullets() {
+    const enemyPosition = this.enemies[0];
+    const distance = this.calculateDistance(this.x, this.y, enemyPosition.x, enemyPosition.y);
+    if (distance < 50) {
+      console.log("Dodging enemy bullets");
+      // Bullet dodging code
+      this.x += 10;
+      this.y += 10;
+    }
+  }
+}
+
+// Example usage
+const aimbot = new AimbotAutoHeadshot(100, 100, 1920, 1080);
+const enemies = [{ x: 150, y: 150, speed: 5 }, { x: 200, y: 200, speed: 3 }];
+aimbot.detectEnemies(enemies);
+aimbot.aimAtEnemy();
+aimbot.adjustSpeed();
+aimbot.dodgeBullets();
