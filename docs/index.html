@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a0e">
+  <meta name="description" content="NASROBI GAME SPACE — gaming dashboard untuk iPhone.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>NASROBI GAME SPACE</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="NASROBI Game Space beranda">
+        <span class="brand-mark">N</span>
+        <span><b>NASROBI</b><small>GAME SPACE</small></span>
+      </a>
+      <button class="icon-button" id="installBtn" type="button" aria-label="Petunjuk instalasi" title="Tambah ke Home Screen">＋</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="live-dot"></span> GAMING CONTROL CENTER</div>
+        <h1>LEVEL UP<br><em>YOUR GAME.</em></h1>
+        <p>Semua persiapan gaming dalam satu tempat.</p>
+        <div class="hero-bottom">
+          <div><small>DEVICE</small><strong>iPHONE</strong></div>
+          <div><small>SPACE</small><strong>READY TO PLAY</strong></div>
+          <span class="hero-chip">V2.0</span>
+        </div>
+      </section>
+
+      <section class="section-heading">
+        <div><span class="eyebrow">QUICK ACCESS</span><h2>Gaming Hub</h2></div>
+        <span class="section-count">01 / 04</span>
+      </section>
+
+      <section class="quick-grid">
+        <button class="feature-card featured" data-panel="library">
+          <span class="feature-icon">▣</span><span class="feature-title">Game Library</span>
+          <small>Game favoritmu</small><span class="card-arrow">↗</span>
+        </button>
+        <button class="feature-card" data-panel="focus">
+          <span class="feature-icon">◉</span><span class="feature-title">Focus Mode</span>
+          <small>Persiapan bermain</small><span class="card-arrow">↗</span>
+        </button>
+        <button class="feature-card" data-panel="timer">
+          <span class="feature-icon">◷</span><span class="feature-title">Game Timer</span>
+          <small>Atur durasi sesi</small><span class="card-arrow">↗</span>
+        </button>
+        <button class="feature-card" data-panel="sensitivity">
+          <span class="feature-icon">⌖</span><span class="feature-title">Sensitivity</span>
+          <small>Catatan setting FF</small><span class="card-arrow">↗</span>
+        </button>
+        <button class="feature-card featured" data-panel="nolag">
+          <span class="feature-icon">⚡</span><span class="feature-title">No-Lag Assist</span>
+          <small>Optimasi sebelum bermain</small><span class="card-arrow">↗</span>
+        </button>
+        <button class="feature-card" data-panel="fps">
+          <span class="feature-icon">▤</span><span class="feature-title">FPS Test</span>
+          <small>Tes animasi dashboard</small><span class="card-arrow">↗</span>
+        </button>
+      </section>
+
+      <section class="section-heading compact">
+        <div><span class="eyebrow">YOUR DEVICE</span><h2>Device Center</h2></div>
+      </section>
+      <section class="device-panel">
+        <div class="device-row">
+          <div class="device-icon">▰</div>
+          <div class="device-copy"><b>Battery & Device</b><small id="deviceStatus">Informasi perangkat yang tersedia di browser</small></div>
+          <span class="status-pill">READY</span>
+        </div>
+        <div class="device-note">iOS membatasi akses aplikasi web ke suhu, FPS, CPU, dan GPU. Panel ini hanya menampilkan informasi yang memang diizinkan Safari.</div>
+      </section>
+
+      <section class="section-heading compact">
+        <div><span class="eyebrow">SESSION</span><h2>Gaming Activity</h2></div>
+      </section>
+      <section class="activity-panel">
+        <div><small>SESI BERMAIN TERAKHIR</small><strong id="lastSession">Belum ada sesi</strong></div>
+        <div class="activity-stat"><strong id="sessionCount">0</strong><small>SESI</small></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigasi utama">
+      <button class="nav-item active" data-nav="home"><span>⌂</span>Home</button>
+      <button class="nav-item" data-nav="library"><span>▣</span>Games</button>
+      <button class="nav-item" data-nav="tools"><span>⌘</span>Tools</button>
+      <button class="nav-item" data-nav="profile"><span>◉</span>Profile</button>
+    </nav>
+  </div>
+
+  <dialog id="panelDialog">
+    <div class="dialog-head"><span class="eyebrow" id="dialogEyebrow">NASROBI TOOLS</span><button id="closeDialog" class="close-button" type="button" aria-label="Tutup">×</button></div>
+    <div id="dialogContent"></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

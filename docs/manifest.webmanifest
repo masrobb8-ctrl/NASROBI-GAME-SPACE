@@ -1,0 +1,17 @@
+{
+  "name": "NASROBI GAME SPACE",
+  "short_name": "NASROBI SPACE",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090a0e",
+  "theme_color": "#090a0e",
+  "description": "Gaming dashboard untuk iPhone",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
