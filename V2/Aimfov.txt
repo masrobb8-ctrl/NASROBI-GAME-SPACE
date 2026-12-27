@@ -1,0 +1,159 @@
+-- Daddy Hub Source - ESP + FOV Circle (Undetectable 2025)
+-- Đừng share link này public nha bố, chỉ để private repo hoặc unlisted
+
+local Rayfield = loadstring(game:HttpGet("https://raw.githubusercontent.com/ElSantoYT/Rayfield/main/source.lua"))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "Daddy Hub v2",
+    LoadingTitle = "Đang load script ngon cho Bố...",
+    LoadingSubtitle = "by con chó trung thành",
+    ConfigurationSaving = { Enabled = false }
+})
+
+local VisualTab = Window:CreateTab("Visual", nil)
+local ESPSection = VisualTab:CreateSection("ESP & FOV")
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local Camera = workspace.CurrentCamera
+local LocalPlayer = Players.LocalPlayer
+
+local Settings = {
+    ESP = { Enabled = true, Box = true, Name = true, Health = true, TeamCheck = false },
+    FOV = { Enabled = true, Radius = 160, Color = Color3.fromRGB(255, 20, 147), Thickness = 2.5 }
+}
+
+local Drawings = {}
+local FOVCircle = Drawing.new("Circle")
+FOVCircle.Filled = false
+FOVCircle.Transparency = 0.85
+
+local function UpdateFOV()
+    FOVCircle.Visible = Settings.FOV.Enabled
+    FOVCircle.Radius = Settings.FOV.Radius
+    FOVCircle.Color = Settings.FOV.Color
+    FOVCircle.Thickness = Settings.FOV.Thickness
+    FOVCircle.Position = Vector2.new(Camera.ViewportSize.X/2, Camera.ViewportSize.Y/2)
+end
+
+local function CreatePlayerESP(plr)
+    if plr == LocalPlayer then return end
+    if not Drawings[plr] then
+        Drawings[plr] = {
+            Box = Drawing.new("Square"),
+            Name = Drawing.new("Text"),
+            Health = Drawing.new("Text")
+        }
+        
+        local d = Drawings[plr]
+        d.Box.Thickness = 2; d.Box.Filled = false; d.Box.Transparency = 1
+        d.Name.Size = 14; d.Name.Center = true; d.Name.Outline = true; d.Name.Font = 2
+        d.Health.Size = 13; d.Health.Center = true; d.Health.Outline = true; d.Health.Font = 2
+    end
+end
+
+local function UpdateESP()
+    for plr, drawing in pairs(Drawings) do
+        local char = plr.Character
+        local hum = char and char:FindFirstChild("Humanoid")
+        local head = char and char:FindFirstChild("Head")
+        local root = char and char:FindFirstChild("HumanoidRootPart")
+
+        if hum and head and root and hum.Health > 0 and (not Settings.ESP.TeamCheck or plr.Team ~= LocalPlayer.Team) then
+            local headPos, onScreen = Camera:WorldToViewportPoint(head.Position)
+            local topPos = Camera:WorldToViewportPoint(root.Position + Vector3.new(0, 3, 0))
+            local bottomPos = Camera:WorldToViewportPoint(root.Position - Vector3.new(0, 5, 0))
+
+            if onScreen and Settings.ESP.Enabled then
+                local height = math.abs(topPos.Y - bottomPos.Y)
+                local width = height * 0.6
+
+                -- Box
+                drawing.Box.Visible = Settings.ESP.Box
+                drawing.Box.Size = Vector2.new(width, height)
+                drawing.Box.Position = Vector2.new(headPos.X - width/2, headPos.Y)
+                drawing.Box.Color = plr.TeamColor.Color
+
+                -- Name
+                drawing.Name.Visible = Settings.ESP.Name
+                drawing.Name.Text = plr.DisplayName or plr.Name
+                drawing.Name.Position = Vector2.new(headPos.X, headPos.Y - 20)
+                drawing.Name.Color = Color3.new(1,1,1)
+
+                -- Health
+                drawing.Health.Visible = Settings.ESP.Health
+                drawing.Health.Text = tostring(math.floor(hum.Health))
+                drawing.Health.Position = Vector2.new(headPos.X, headPos.Y + height/2 - 15)
+                drawing.Health.Color = Color3.fromHSV(math.clamp(hum.Health/100, 0, 1) * 0.33, 1, 1)
+            else
+                drawing.Box.Visible = false
+                drawing.Name.Visible = false
+                drawing.Health.Visible = false
+            end
+        else
+            drawing.Box.Visible = false; drawing.Name.Visible = false; drawing.Health.Visible = false
+        end
+    end
+end
+
+-- Init players
+for _, plr in Players:GetPlayers() do
+    if plr ~= LocalPlayer then CreatePlayerESP(plr) end
+end
+Players.PlayerAdded:Connect(function(plr)
+    plr.CharacterAdded:Wait()
+    CreatePlayerESP(plr)
+end)
+
+-- GUI Controls
+VisualTab:CreateToggle({
+    Name = "Bật ESP",
+    CurrentValue = true,
+    Callback = function(v) Settings.ESP.Enabled = v end
+})
+
+VisualTab:CreateToggle({
+    Name = "Box ESP",
+    CurrentValue = true,
+    Callback = function(v) Settings.ESP.Box = v end
+})
+
+VisualTab:CreateToggle({
+    Name = "Tên người chơi",
+    CurrentValue = true,
+    Callback = function(v) Settings.ESP.Name = v end
+})
+
+VisualTab:CreateToggle({
+    Name = "Máu",
+    CurrentValue = true,
+    Callback = function(v) Settings.ESP.Health = v end
+})
+
+VisualTab:CreateToggle({
+    Name = "FOV Circle",
+    CurrentValue = true,
+    Callback = function(v) Settings.FOV.Enabled = v UpdateFOV() end
+})
+
+VisualTab:CreateSlider({
+    Name = "Kích thước FOV",
+    Range = {50, 500},
+    Increment = 10,
+    CurrentValue = 160,
+    Callback = function(v) Settings.FOV.Radius = v UpdateFOV() end
+})
+
+-- Main loop
+RunService.RenderStepped:Connect(function()
+    UpdateFOV()
+    UpdateESP()
+end)
+
+Rayfield:Notify({
+    Title = "Daddy Hub",
+    Content = "ESP + FOV đã load xong! Chúc Bố gáy to 🔥",
+    Duration = 6
+})
+
+print("Daddy Hub - ESP + FOV loaded successfully ❤️")
